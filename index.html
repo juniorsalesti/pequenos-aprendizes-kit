@@ -228,6 +228,19 @@
   .comparar thead th.p{background:var(--roxo)}
   .comparar td.p{background:#F7F2FF;font-weight:800;color:var(--roxo)}
   .comparar tr:last-child td{border-bottom:0;font-family:"Baloo 2";font-size:20px;font-weight:800}
+
+  /* depoimentos */
+  .depo-trilho{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 14px;scrollbar-width:none}
+  .depo-trilho::-webkit-scrollbar{display:none}
+  .depo{flex:0 0 min(86%,380px);scroll-snap-align:center;margin:0;background:#fff;border-radius:var(--raio);box-shadow:var(--sombra);padding:22px 20px;display:flex;flex-direction:column;gap:8px}
+  .depo .estrelas{color:var(--amarelo);font-size:20px;letter-spacing:2px}
+  .depo h3{margin:0;font-family:'Baloo 2',sans-serif;font-size:19px;color:var(--roxo)}
+  .depo blockquote{margin:0;color:var(--tinta);line-height:1.55;font-size:15.5px;flex:1}
+  .depo figcaption{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--suave);margin-top:6px}
+  .depo .av{width:34px;height:34px;border-radius:50%;background:var(--creme2);color:var(--laranja2);display:grid;place-items:center;font-weight:800}
+  .depo-pontos{display:flex;justify-content:center;gap:8px;margin-top:4px}
+  .depo-pontos button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#d9cfc0;cursor:pointer}
+  .depo-pontos button.on{background:var(--laranja);width:22px;border-radius:9px}
 </style>
 </head>
 <body>
@@ -358,6 +371,21 @@
   </div>
 </section>
 
+<!-- DEPOIMENTOS (clientes reais) -->
+<section id="depoimentos">
+  <div class="wrap">
+    <h2 class="titulo">O que diz quem já comprou</h2>
+    <div class="depo-trilho" id="depoTrilho">
+      <figure class="depo"><div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div><h3>Economia de tempo</h3><blockquote>“Sou professora da Educação Infantil e vivia procurando atividades diferentes na internet. Esse kit facilitou muito minha rotina! Agora tenho várias opções organizadas e prontas para imprimir. Valeu muito a pena!”</blockquote><figcaption><span class="av">P</span>Patrícia M.</figcaption></figure>
+      <figure class="depo"><div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div><h3>Atividades para casa</h3><blockquote>“Comprei para fazer atividades com meu filho em casa e adorei! Ele gosta muito de pintar, ligar os desenhos e aprender as letrinhas. É uma ótima maneira de estimular o aprendizado longe das telas.”</blockquote><figcaption><span class="av">C</span>Camila R.</figcaption></figure>
+      <figure class="depo"><div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div><h3>Variedade de materiais</h3><blockquote>“Fiquei surpresa com a quantidade de atividades que vem no kit. Tem letras, números, coordenação motora, formas e muito mais. Os bônus também são muito úteis para organizar minhas aulas.”</blockquote><figcaption><span class="av">R</span>Renata S.</figcaption></figure>
+      <figure class="depo"><div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div><h3>Praticidade</h3><blockquote>“Gostei muito porque os arquivos já vêm separados e organizados. É só escolher a atividade, imprimir e utilizar. Isso economiza bastante tempo na preparação das minhas aulas. Recomendo!”</blockquote><figcaption><span class="av">J</span>Juliana F.</figcaption></figure>
+      <figure class="depo"><div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div><h3>Custo-benefício</h3><blockquote>“Por esse valor, achei que receberia poucas atividades, mas o material é muito completo! Gostei principalmente das atividades de alfabetização e dos materiais extras. Já estou utilizando várias com meus pequenos.”</blockquote><figcaption><span class="av">D</span>Daniela P.</figcaption></figure>
+    </div>
+    <div class="depo-pontos" id="depoPontos"></div>
+  </div>
+</section>
+
 <!-- OFERTA -->
 <section id="oferta">
   <div class="wrap">
@@ -390,13 +418,6 @@
         <div class="selos"><span>🔒 Pagamento seguro</span><span>⚡ Acesso imediato</span></div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- DEPOIMENTOS: deixe escondido até ter prints REAIS de clientes -->
-<section hidden id="depoimentos">
-  <div class="wrap">
-    <h2 class="titulo">Quem já usa</h2>
   </div>
 </section>
 
@@ -497,6 +518,20 @@
     }
   },3000);
 });
+</script>
+<script>
+(function(){
+  var t=document.getElementById('depoTrilho'),p=document.getElementById('depoPontos');if(!t)return;
+  var cs=t.children,i=0,timer;
+  for(var k=0;k<cs.length;k++){var b=document.createElement('button');b.setAttribute('aria-label','Depoimento '+(k+1));(function(k){b.onclick=function(){ir(k);reinicia();};})(k);p.appendChild(b);}
+  function marca(){for(var k=0;k<p.children.length;k++)p.children[k].className=k===i?'on':'';}
+  function ir(k){i=(k+cs.length)%cs.length;t.scrollTo({left:cs[i].offsetLeft-(t.clientWidth-cs[i].clientWidth)/2-t.offsetLeft,behavior:'smooth'});marca();}
+  function reinicia(){clearInterval(timer);timer=setInterval(function(){ir(i+1);},4500);}
+  t.addEventListener('scroll',function(){var c=t.scrollLeft+t.clientWidth/2,m=0,d=1e9;for(var k=0;k<cs.length;k++){var x=Math.abs(cs[k].offsetLeft-t.offsetLeft+cs[k].clientWidth/2-c);if(x<d){d=x;m=k;}}if(m!==i){i=m;marca();}},{passive:true});
+  t.addEventListener('touchstart',function(){clearInterval(timer);},{passive:true});
+  t.addEventListener('touchend',reinicia,{passive:true});
+  marca();reinicia();
+})();
 </script>
 </body>
 </html>
