@@ -242,6 +242,18 @@
   .depo-pontos button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#d9cfc0;cursor:pointer}
   .depo-pontos button.on{background:var(--laranja);width:22px;border-radius:9px}
 </style>
+<style>
+@media(max-width:640px){
+ .topo a{display:none}
+ .hero{padding-top:14px!important}
+ .hero .tag{display:none}
+ .hero h1{font-size:27px!important;margin:6px 0!important;line-height:1.12}
+ .hero .linha{font-size:16px!important;line-height:1.4!important;margin:6px auto 4px!important}
+ .hero picture img{max-height:225px;width:auto;max-width:100%;margin:0 auto!important;display:block}
+ .hero .preco{margin:4px 0 8px!important}
+ .hero .centavos{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -251,32 +263,19 @@
 <header class="hero">
   <div class="wrap">
     <span class="tag">Educação Infantil • 1 a 5 anos</span>
-    <h1>Kit com <em>+560 atividades</em> de Educação Infantil prontas para imprimir</h1>
-    <p class="linha">8 módulos (com Inclusão TEA/TDAH, Inglês e Pré-Alfabetização) + 6 apostilas bônus, organizados pela BNCC. É só baixar, imprimir e aplicar.</p>
-    <picture><source srcset="img/premium.webp?v=4" type="image/webp"><img src="img/premium.png?v=4" alt="Kit Pequenos Aprendizes Premium: caixa com +560 atividades e as 6 apostilas bônus" width="2000" height="1561" fetchpriority="high"></picture>
+    <h1>A criança só quer celular e você está <em>sem ideia do que fazer amanhã?</em></h1>
+    <p class="linha">São <b>+560 atividades prontas</b>, de 1 a 5 anos. Escolha, imprima e resolva o dia de amanhã em minutos, em casa ou na escola.</p>
+    <picture><source srcset="img/premium-900.webp" type="image/webp"><img src="img/premium.png?v=4" alt="Kit Pequenos Aprendizes Premium: caixa com +560 atividades e as 6 apostilas bônus" width="2000" height="1561" fetchpriority="high"></picture>
     <div class="preco">
       <div class="por">Kit Premium completo por</div>
       <div class="valor"><small>R$</small>19<small>,90</small></div>
       <div class="obs">Pagamento único • sem mensalidade</div>
       <div class="centavos">💡 Menos de 4 centavos por atividade</div>
     </div>
-    <a class="btn" href="#oferta">QUERO O KIT PREMIUM</a>
+    <a class="btn" data-checkout="premium" href="#oferta">QUERO O KIT PREMIUM</a>
     <div class="selos"><span>⚡ Acesso imediato</span><span>🔒 Pagamento seguro</span><span>🛡️ 7 dias de garantia</span></div>
   </div>
 </header>
-
-<!-- PARA QUEM -->
-<section>
-  <div class="wrap">
-    <h2 class="titulo">Feito para quem cuida dos pequenos</h2>
-    <p class="sub">Chega de passar a noite procurando atividade na internet e montando folha por folha.</p>
-    <div class="cards3">
-      <div class="card"><div class="ico">👩‍🏫</div><h3>Professoras</h3><p>Atividades prontas para o planejamento da semana, fichas de avaliação e um planner 2027 para organizar o ano.</p></div>
-      <div class="card"><div class="ico">🏡</div><h3>Mães e pais</h3><p>Brincadeiras com propósito para fazer em casa, longe das telas, incluindo as primeiras palavras em inglês.</p></div>
-      <div class="card"><div class="ico">🧩</div><h3>AEE e inclusão</h3><p>Rotina visual, pranchas de comunicação e emoções para crianças com TEA e TDAH, do mais fácil ao mais desafiador.</p></div>
-    </div>
-  </div>
-</section>
 
 <!-- AMOSTRAS -->
 <section class="amostras" id="exemplos">
@@ -309,7 +308,35 @@
       <div class="pontos" aria-hidden="true"></div>
     </div>
     <p class="arraste">Arraste ou use as setas para ver mais exemplos</p>
-    <div class="cta-meio"><a class="btn" href="#oferta">QUERO AS +560 ATIVIDADES</a><p class="mini">R$19,90 • pagamento único • acesso imediato</p></div>
+    <div class="cta-meio"><a class="btn" data-checkout="premium" href="#oferta">QUERO AS +560 ATIVIDADES</a><p class="mini">R$19,90 • pagamento único • acesso imediato</p></div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS (clientes reais) -->
+<section id="depoimentos">
+  <div class="wrap">
+    <h2 class="titulo">O que diz quem já comprou</h2>
+    <div class="depo-trilho" id="depoTrilho">
+      <figure class="depo"><div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div><h3>Economia de tempo</h3><blockquote>“Sou professora da Educação Infantil e vivia procurando atividades diferentes na internet. Esse kit facilitou muito minha rotina! Agora tenho várias opções organizadas e prontas para imprimir. Valeu muito a pena!”</blockquote><figcaption><span class="av">P</span>Patrícia M.</figcaption></figure>
+      <figure class="depo"><div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div><h3>Atividades para casa</h3><blockquote>“Comprei para fazer atividades com meu filho em casa e adorei! Ele gosta muito de pintar, ligar os desenhos e aprender as letrinhas. É uma ótima maneira de estimular o aprendizado longe das telas.”</blockquote><figcaption><span class="av">C</span>Camila R.</figcaption></figure>
+      <figure class="depo"><div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div><h3>Variedade de materiais</h3><blockquote>“Fiquei surpresa com a quantidade de atividades que vem no kit. Tem letras, números, coordenação motora, formas e muito mais. Os bônus também são muito úteis para organizar minhas aulas.”</blockquote><figcaption><span class="av">R</span>Renata S.</figcaption></figure>
+      <figure class="depo"><div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div><h3>Praticidade</h3><blockquote>“Gostei muito porque os arquivos já vêm separados e organizados. É só escolher a atividade, imprimir e utilizar. Isso economiza bastante tempo na preparação das minhas aulas. Recomendo!”</blockquote><figcaption><span class="av">J</span>Juliana F.</figcaption></figure>
+      <figure class="depo"><div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div><h3>Custo-benefício</h3><blockquote>“Por esse valor, achei que receberia poucas atividades, mas o material é muito completo! Gostei principalmente das atividades de alfabetização e dos materiais extras. Já estou utilizando várias com meus pequenos.”</blockquote><figcaption><span class="av">D</span>Daniela P.</figcaption></figure>
+    </div>
+    <div class="depo-pontos" id="depoPontos"></div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section>
+  <div class="wrap">
+    <h2 class="titulo">Feito para quem cuida dos pequenos</h2>
+    <p class="sub">Chega de passar a noite procurando atividade na internet e montando folha por folha.</p>
+    <div class="cards3">
+      <div class="card"><div class="ico">👩‍🏫</div><h3>Professoras</h3><p>Atividades prontas para o planejamento da semana, fichas de avaliação e um planner 2027 para organizar o ano.</p></div>
+      <div class="card"><div class="ico">🏡</div><h3>Mães e pais</h3><p>Brincadeiras com propósito para fazer em casa, longe das telas, incluindo as primeiras palavras em inglês.</p></div>
+      <div class="card"><div class="ico">🧩</div><h3>AEE e inclusão</h3><p>Rotina visual, pranchas de comunicação e emoções para crianças com TEA e TDAH, do mais fácil ao mais desafiador.</p></div>
+    </div>
   </div>
 </section>
 
@@ -371,21 +398,6 @@
   </div>
 </section>
 
-<!-- DEPOIMENTOS (clientes reais) -->
-<section id="depoimentos">
-  <div class="wrap">
-    <h2 class="titulo">O que diz quem já comprou</h2>
-    <div class="depo-trilho" id="depoTrilho">
-      <figure class="depo"><div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div><h3>Economia de tempo</h3><blockquote>“Sou professora da Educação Infantil e vivia procurando atividades diferentes na internet. Esse kit facilitou muito minha rotina! Agora tenho várias opções organizadas e prontas para imprimir. Valeu muito a pena!”</blockquote><figcaption><span class="av">P</span>Patrícia M.</figcaption></figure>
-      <figure class="depo"><div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div><h3>Atividades para casa</h3><blockquote>“Comprei para fazer atividades com meu filho em casa e adorei! Ele gosta muito de pintar, ligar os desenhos e aprender as letrinhas. É uma ótima maneira de estimular o aprendizado longe das telas.”</blockquote><figcaption><span class="av">C</span>Camila R.</figcaption></figure>
-      <figure class="depo"><div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div><h3>Variedade de materiais</h3><blockquote>“Fiquei surpresa com a quantidade de atividades que vem no kit. Tem letras, números, coordenação motora, formas e muito mais. Os bônus também são muito úteis para organizar minhas aulas.”</blockquote><figcaption><span class="av">R</span>Renata S.</figcaption></figure>
-      <figure class="depo"><div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div><h3>Praticidade</h3><blockquote>“Gostei muito porque os arquivos já vêm separados e organizados. É só escolher a atividade, imprimir e utilizar. Isso economiza bastante tempo na preparação das minhas aulas. Recomendo!”</blockquote><figcaption><span class="av">J</span>Juliana F.</figcaption></figure>
-      <figure class="depo"><div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div><h3>Custo-benefício</h3><blockquote>“Por esse valor, achei que receberia poucas atividades, mas o material é muito completo! Gostei principalmente das atividades de alfabetização e dos materiais extras. Já estou utilizando várias com meus pequenos.”</blockquote><figcaption><span class="av">D</span>Daniela P.</figcaption></figure>
-    </div>
-    <div class="depo-pontos" id="depoPontos"></div>
-  </div>
-</section>
-
 <!-- OFERTA -->
 <section id="oferta">
   <div class="wrap">
@@ -396,6 +408,9 @@
         <span class="faixa">⭐ KIT COMPLETO • MELHOR CUSTO-BENEFÍCIO</span>
         <h3>Kit Premium</h3>
         <p class="desc">8 módulos + 6 apostilas bônus</p>
+        <div class="valor"><small>R$</small>19<small>,90</small></div>
+        <p class="pag">Pagamento único • Pix ou cartão</p>
+        <a class="btn" data-checkout="premium" href="#oferta">QUERO O KIT PREMIUM</a>
         <ul class="lista">
           <li><b>+560 atividades</b> em PDF prontas para imprimir</li>
           <li>5 módulos: coordenação, letras, números, formas e raciocínio</li>
@@ -461,7 +476,7 @@
   </div>
 </footer>
 
-<div class="fixo" id="fixo"><a class="btn" href="#oferta">QUERO O KIT PREMIUM POR R$19,90</a></div>
+<div class="fixo" id="fixo"><a class="btn" data-checkout="premium" href="#oferta">QUERO O KIT PREMIUM POR R$19,90</a></div>
 
 <script>
   // links de checkout (mantém as UTMs dos anúncios e marca src=pagina_1990 para separar as vendas na Kiwify)
